@@ -1,4 +1,7 @@
 ENV["BUNDLE_GEMFILE"] ||= File.expand_path("../Gemfile", __dir__)
 
-require "bundler/setup" # Set up gems listed in the Gemfile.
-require "bootsnap/setup" # Speed up boot time by caching expensive operations.
+# There is no login. Listening on other interfaces has to be a deliberate choice.
+ENV["BINDING"] ||= "127.0.0.1"
+
+require "bundler/setup"
+require "bootsnap/setup"

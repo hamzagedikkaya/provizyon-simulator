@@ -1,0 +1,5 @@
+---
+# Both warn from a certain date on, whatever the code looks like.
+:skip_checks:
+- CheckEOLRails
+- CheckEOLRuby

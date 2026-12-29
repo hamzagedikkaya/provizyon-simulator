@@ -19,5 +19,6 @@ group :development, :test do
   gem "rspec-rails"
   gem "bundler-audit", require: false
   gem "brakeman", require: false
+  gem "eager_eye", require: false
   gem "rubocop-rails-omakase", require: false
 end

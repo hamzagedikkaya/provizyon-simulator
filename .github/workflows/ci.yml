@@ -27,3 +27,32 @@ jobs:
         run: bin/bundler-audit || echo "::warning::bundler-audit has something to report"
       - name: Vulnerable JavaScript
         run: bin/importmap audit || echo "::warning::importmap audit has something to report"
+      - name: N+1 queries
+        run: bundle exec eager_eye app lib
+
+  specs:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      RAILS_ENV: test
+      DATABASE_HOST: 127.0.0.1
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Database
+        run: bin/rails db:create db:schema:load
+      - name: Specs
+        run: bundle exec rspec

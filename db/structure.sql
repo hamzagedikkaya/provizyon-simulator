@@ -26,6 +26,47 @@ CREATE TABLE public.ar_internal_metadata (
 
 
 --
+-- Name: merchants; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.merchants (
+    id bigint NOT NULL,
+    name character varying NOT NULL,
+    gateway character varying NOT NULL,
+    identifier character varying NOT NULL,
+    credentials jsonb DEFAULT '{}'::jsonb NOT NULL,
+    notification_url character varying,
+    probe_url character varying,
+    checkout_url character varying,
+    refund_url character varying,
+    demo_handler character varying,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    CONSTRAINT merchants_demo_handler_known CHECK (((demo_handler)::text = ANY (ARRAY[('buggy'::character varying)::text, ('correct'::character varying)::text]))),
+    CONSTRAINT merchants_notification_url_present CHECK (((demo_handler IS NOT NULL) OR (notification_url IS NOT NULL)))
+);
+
+
+--
+-- Name: merchants_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.merchants_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: merchants_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.merchants_id_seq OWNED BY public.merchants.id;
+
+
+--
 -- Name: schema_migrations; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -478,6 +519,13 @@ ALTER SEQUENCE public.solid_queue_semaphores_id_seq OWNED BY public.solid_queue_
 
 
 --
+-- Name: merchants id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.merchants ALTER COLUMN id SET DEFAULT nextval('public.merchants_id_seq'::regclass);
+
+
+--
 -- Name: solid_queue_batch_executions id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -574,6 +622,14 @@ ALTER TABLE ONLY public.solid_queue_semaphores ALTER COLUMN id SET DEFAULT nextv
 
 ALTER TABLE ONLY public.ar_internal_metadata
     ADD CONSTRAINT ar_internal_metadata_pkey PRIMARY KEY (key);
+
+
+--
+-- Name: merchants merchants_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.merchants
+    ADD CONSTRAINT merchants_pkey PRIMARY KEY (id);
 
 
 --
@@ -686,6 +742,20 @@ ALTER TABLE ONLY public.solid_queue_scheduled_executions
 
 ALTER TABLE ONLY public.solid_queue_semaphores
     ADD CONSTRAINT solid_queue_semaphores_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: index_merchants_on_gateway_and_demo_handler; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_merchants_on_gateway_and_demo_handler ON public.merchants USING btree (gateway, demo_handler) WHERE (demo_handler IS NOT NULL);
+
+
+--
+-- Name: index_merchants_on_gateway_and_identifier; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_merchants_on_gateway_and_identifier ON public.merchants USING btree (gateway, identifier);
 
 
 --
@@ -983,5 +1053,6 @@ ALTER TABLE ONLY public.solid_queue_scheduled_executions
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261227000002'),
 ('20261227000001');
 

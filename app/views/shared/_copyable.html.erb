@@ -1,0 +1,11 @@
+<%# locals: (label:, value:) -%>
+<div data-controller="clipboard" data-clipboard-copy-value="<%= t("shared.copy") %>" data-clipboard-copied-value="<%= t("shared.copied") %>" data-clipboard-failed-value="<%= t("shared.not_copied") %>" class="grid gap-x-4 gap-y-1 py-2.5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-center">
+  <dt class="text-sm text-muted"><%= label %></dt>
+  <dd class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+    <span class="data min-w-0" data-clipboard-target="source"><%= value %></span>
+    <button type="button" class="btn btn-small ml-auto" data-action="clipboard#copy">
+      <%= icon :copy %><span data-clipboard-target="label"><%= t("shared.copy") %></span><span class="sr-only">: <%= label %></span>
+    </button>
+    <span role="status" class="sr-only" data-clipboard-target="status"></span>
+  </dd>
+</div>

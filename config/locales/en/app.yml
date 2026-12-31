@@ -15,9 +15,41 @@ en:
       dark: Dark
   nav:
     merchants: Shops
+  shared:
+    breadcrumb: Back
+    copy: Copy
+    copied: Copied
+    not_copied: Copy it by hand
+    cancel: Cancel
+    not_saved: This could not be saved yet
   merchants:
     index:
       title: Shops
       intro: Each shop has its own test credentials for one gateway.
+      new: Add a shop
       empty_title: No shop connected
       empty_text: Add your shop to get credentials for it.
+    new:
+      title: Add a shop
+    edit:
+      title: "Edit %{name}"
+    form:
+      create: Add shop
+      update: Save changes
+      gateway_hints:
+        iyzico: Checkout form and API payments
+        paytr: iFrame API
+    create:
+      created: The shop is ready. Use the credentials below in your project.
+    update:
+      updated: Saved.
+    show:
+      edit: Edit
+      credentials_title: Credentials
+      credentials_text: They only work here. Never put your real keys into a test setup.
+      base_url: Base URL
+      connect_title: Connect your project
+      connect_text:
+        iyzico: Change the base address of the iyzico client in your project and use the credentials above. The paths stay the same.
+        paytr: Replace the address of PayTR in the requests of your project and use the credentials above. The paths and the hash formulas stay the same.
+      hooks_title: Addresses in your shop

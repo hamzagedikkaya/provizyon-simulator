@@ -1,0 +1,13 @@
+<%# locals: (form:, name:, type: :text, hint: nil, **options) -%>
+<%
+  errors = form.object.errors[name]
+  hint ||= t("activerecord.hints.#{form.object.model_name.i18n_key}.#{name}", default: nil)
+  field_id = form.field_id(name)
+  described_by = [ ("#{field_id}-hint" if hint), ("#{field_id}-error" if errors.any?) ].compact.join(" ").presence
+%>
+<div>
+  <%= form.label name, class: "field-label" %>
+  <%= form.text_field name, type:, class: "field", aria: { describedby: described_by, invalid: errors.any? || nil }, autofocus: errors.any?, **options %>
+  <% if errors.any? %><p id="<%= field_id %>-error" class="field-error"><%= errors.to_sentence.upcase_first %></p><% end %>
+  <% if hint %><p id="<%= field_id %>-hint" class="field-hint"><%= hint %></p><% end %>
+</div>

@@ -1,0 +1,35 @@
+<% page_title @merchant.name %>
+<nav aria-label="<%= t("shared.breadcrumb") %>"><%= link_to t("merchants.index.title"), merchants_path, class: "link text-sm" %></nav>
+<div class="mt-2 flex flex-wrap items-end justify-between gap-4">
+  <h1><%= @merchant.name %> <span class="font-normal text-muted"><%= gateway_name(@merchant.gateway) %></span></h1>
+  <div class="flex gap-3">
+    <%= link_to t(".edit"), edit_merchant_path(@merchant), class: "btn" %>
+  </div>
+</div>
+
+<section class="panel mt-6 p-4" aria-labelledby="credentials-title">
+  <h2 id="credentials-title"><%= t(".credentials_title") %></h2>
+  <p class="mt-1 text-muted"><%= t(".credentials_text") %></p>
+  <dl class="mt-2 divide-y divide-line">
+    <%= render "shared/copyable", label: t(".base_url"), value: simulator_url %>
+    <% @merchant.credentials.each do |name, value| %>
+      <%= render "shared/copyable", label: name, value: %>
+    <% end %>
+  </dl>
+</section>
+
+<section class="mt-8" aria-labelledby="connect-title">
+  <h2 id="connect-title"><%= t(".connect_title") %></h2>
+  <p class="mt-1 max-w-prose text-muted"><%= t(".connect_text.#{@merchant.gateway}") %></p>
+  <pre class="code mt-3"><%= render "merchants/snippets/#{@merchant.gateway}" %></pre>
+</section>
+
+<section class="mt-8" aria-labelledby="hooks-title">
+  <h2 id="hooks-title"><%= t(".hooks_title") %></h2>
+  <dl class="panel mt-3 divide-y divide-line px-4">
+    <div class="grid gap-x-4 gap-y-1 py-2.5 sm:grid-cols-[11rem_minmax(0,1fr)]">
+      <dt class="text-sm text-muted"><%= Merchant.human_attribute_name(:notification_url) %></dt>
+      <dd class="data"><%= @merchant.notification_url %></dd>
+    </div>
+  </dl>
+</section>

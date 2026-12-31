@@ -3,6 +3,6 @@ Rails.application.routes.draw do
 
   root "merchants#index"
 
-  resources :merchants, only: :index, path: "shops"
+  resources :merchants, except: :destroy, path: "shops"
   resource :preferences, only: :update
 end

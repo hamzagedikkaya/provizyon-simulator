@@ -4,6 +4,7 @@
     <h1><%= t(".title") %></h1>
     <p class="mt-1 max-w-prose text-muted"><%= t(".intro") %></p>
   </div>
+  <%= link_to t(".new"), new_merchant_path, class: "btn btn-primary" %>
 </div>
 
 <div class="panel mt-6">
@@ -12,7 +13,7 @@
       <% @merchants.each do |merchant| %>
         <li class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5">
           <div class="min-w-0">
-            <span class="font-semibold"><%= merchant.name %></span>
+            <%= link_to merchant.name, merchant, class: "link font-semibold" %>
             <span class="text-muted"><%= gateway_name(merchant.gateway) %></span>
             <p class="data text-muted"><%= merchant.notification_url %></p>
           </div>
@@ -21,6 +22,7 @@
     </ul>
   <% else %>
     <%= render layout: "shared/empty", locals: { title: t(".empty_title"), text: t(".empty_text") } do %>
+      <%= link_to t("merchants.index.new"), new_merchant_path, class: "btn btn-primary" %>
     <% end %>
   <% end %>
 </div>

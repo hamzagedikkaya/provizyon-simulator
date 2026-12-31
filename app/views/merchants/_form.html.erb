@@ -1,0 +1,26 @@
+<%# locals: (merchant:) -%>
+<%= form_with model: merchant, class: "max-w-2xl", html: { novalidate: true } do |form| %>
+  <%= render "shared/errors", record: merchant %>
+
+  <div class="grid gap-5">
+    <%= render "shared/text_field", form:, name: :name, required: true, autocomplete: "off" %>
+
+    <% if merchant.new_record? %>
+      <fieldset>
+        <legend class="field-label"><%= Merchant.human_attribute_name(:gateway) %></legend>
+        <div class="grid gap-2 sm:grid-cols-2">
+          <% Gateway.keys.each do |key| %>
+            <label class="choice"><%= form.radio_button :gateway, key %><span><span class="font-medium"><%= gateway_name(key) %></span><span class="block text-sm text-muted"><%= t("merchants.form.gateway_hints.#{key}") %></span></span></label>
+          <% end %>
+        </div>
+      </fieldset>
+    <% end %>
+
+    <%= render "shared/text_field", form:, name: :notification_url, required: true, type: :url, placeholder: "http://localhost:4000/payments/notifications" %>
+
+    <div class="flex gap-3">
+      <%= form.submit merchant.new_record? ? t(".create") : t(".update"), class: "btn btn-primary" %>
+      <%= link_to t("shared.cancel"), merchant.new_record? ? merchants_path : merchant_path(merchant), class: "btn" %>
+    </div>
+  </div>
+<% end %>

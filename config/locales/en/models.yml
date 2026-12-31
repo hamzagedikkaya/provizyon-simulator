@@ -5,6 +5,9 @@ en:
         name: Name
         gateway: Gateway
         notification_url: Notification URL
+    hints:
+      merchant:
+        notification_url: The simulator sends notifications here.
     errors:
       messages:
         invalid_url: must be an address that starts with http:// or https://

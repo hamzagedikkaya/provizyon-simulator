@@ -1,0 +1,9 @@
+<%# locals: (record:, title: nil, focused: false) -%>
+<% if record.errors.any? %>
+  <div role="alert" <%= tag.attributes(tabindex: -1, autofocus: true) if focused %> class="mb-6 rounded-control bg-fail-tint px-4 py-3 text-fail">
+    <p class="font-semibold"><%= title || t("shared.not_saved") %></p>
+    <ul class="mt-1 list-disc pl-5">
+      <% record.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+    </ul>
+  </div>
+<% end %>

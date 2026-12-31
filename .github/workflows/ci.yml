@@ -27,6 +27,8 @@ jobs:
         run: bin/bundler-audit || echo "::warning::bundler-audit has something to report"
       - name: Vulnerable JavaScript
         run: bin/importmap audit || echo "::warning::importmap audit has something to report"
+      - name: Missing or unused translations
+        run: bundle exec i18n-tasks missing && bundle exec i18n-tasks unused
       - name: N+1 queries
         run: bundle exec eager_eye app lib
 
@@ -54,5 +56,7 @@ jobs:
           bundler-cache: true
       - name: Database
         run: bin/rails db:create db:schema:load
+      - name: Styles
+        run: bin/rails tailwindcss:build
       - name: Specs
         run: bundle exec rspec

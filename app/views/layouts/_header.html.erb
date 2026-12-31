@@ -1,0 +1,23 @@
+<header class="border-b border-line bg-surface">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 px-4 sm:gap-x-8 sm:px-6">
+    <%= link_to root_path, class: "flex items-center gap-2.5 py-3 font-semibold" do %>
+      <%= render "layouts/mark" %>
+      <span class="type-wide"><%= t("brand") %></span>
+    <% end %>
+
+    <div class="order-last -mx-4 w-[calc(100%+2rem)] border-t border-line sm:-mx-6 sm:w-[calc(100%+3rem)] lg:order-none lg:mx-0 lg:w-auto lg:border-t-0">
+      <nav aria-label="<%= t("layout.main_navigation") %>" class="flex gap-1 pr-8 pl-4 sm:gap-5 sm:px-6 lg:px-0">
+        <%= nav_link t("nav.merchants"), merchants_path, active: controller_name == "merchants" %>
+      </nav>
+    </div>
+
+    <div class="ml-auto flex items-center gap-1">
+      <%= form_with url: preferences_path, method: :patch, data: { controller: "theme", action: "turbo:morph@window->theme#follow" } do |form| %>
+        <%= form.label :theme, t("layout.theme"), class: "sr-only" %>
+        <%= form.select :theme, options_for_select(PreferencesController::THEMES.map { |name| [ t("layout.themes.#{name}"), name ] }, theme), {},
+              class: "min-h-9 cursor-pointer rounded-control bg-surface px-1 text-sm font-medium text-muted hover:text-ink", data: { action: "theme#apply", theme_target: "choice" } %>
+        <noscript><%= form.submit t("layout.apply"), class: "btn btn-small" %></noscript>
+      <% end %>
+    </div>
+  </div>
+</header>

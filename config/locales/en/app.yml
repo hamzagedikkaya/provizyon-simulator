@@ -1,0 +1,23 @@
+en:
+  brand: Provizyon Simulator
+  gateways:
+    iyzico: iyzico
+    paytr: PayTR
+  layout:
+    skip_to_content: Skip to content
+    main_navigation: Main
+    disclaimer: For testing on your own machine. Not affiliated with, endorsed by or connected to iyzico or PayTR. No real money moves and no real card is accepted.
+    theme: Theme
+    apply: Apply
+    themes:
+      system: System
+      light: Light
+      dark: Dark
+  nav:
+    merchants: Shops
+  merchants:
+    index:
+      title: Shops
+      intro: Each shop has its own test credentials for one gateway.
+      empty_title: No shop connected
+      empty_text: Add your shop to get credentials for it.

@@ -1,0 +1,167 @@
+@layer components {
+  .panel {
+    @apply rounded-panel border border-line bg-surface;
+  }
+
+  .link {
+    @apply text-gateway underline decoration-1 underline-offset-3 hover:decoration-2;
+  }
+
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-control border border-line-strong bg-surface px-4 py-1.5 text-sm font-medium text-ink hover:bg-sunken aria-disabled:cursor-not-allowed aria-disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply border-gateway bg-gateway text-surface hover:bg-gateway/90;
+  }
+
+  .btn-small {
+    @apply min-h-8 px-3 py-1;
+  }
+
+  .field-label {
+    @apply mb-1 block text-sm font-medium;
+  }
+
+  .field-hint {
+    @apply mt-1 text-sm text-muted;
+  }
+
+  .field-error {
+    @apply mt-1 text-sm font-medium text-fail;
+  }
+
+  .field {
+    @apply block min-h-10 w-full rounded-control border border-line-strong bg-surface px-3 py-1.5 text-ink placeholder:text-muted aria-invalid:border-fail aria-invalid:bg-fail-tint;
+  }
+
+  /* The arrow of the browser would stick to the border. */
+  select.field {
+    @apply appearance-none pr-9;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: right 1.0625rem center, right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 0.3125rem 0.3125rem;
+  }
+
+  .choice {
+    @apply flex cursor-pointer items-start gap-3 rounded-control border border-line bg-surface p-3 hover:border-line-strong has-checked:border-gateway has-checked:bg-gateway-tint has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gateway;
+  }
+
+  .choice-row {
+    @apply flex cursor-pointer items-start gap-3 px-4 py-2.5 hover:bg-sunken/50 has-checked:bg-gateway-tint has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-gateway;
+  }
+
+  .choice-row input,
+  .choice input {
+    @apply mt-1 size-4 shrink-0 accent-gateway outline-none;
+  }
+
+  /* State as a shape and a word. The colour only repeats it. */
+  .state {
+    @apply inline-flex items-center gap-1.5 rounded-control px-2 py-0.5 text-sm font-medium whitespace-nowrap;
+  }
+
+  .state-pass {
+    @apply bg-pass-tint text-pass;
+  }
+
+  .state-fail {
+    @apply bg-fail-tint text-fail;
+  }
+
+  .state-neutral {
+    @apply bg-sunken text-muted;
+  }
+
+  .state-active {
+    @apply bg-gateway-tint text-gateway;
+  }
+
+  .data {
+    @apply font-mono text-[0.8125rem] wrap-anywhere;
+    font-variant-ligatures: none;
+  }
+
+  .code {
+    @apply overflow-x-auto rounded-control bg-sunken p-3 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap wrap-anywhere;
+    font-variant-ligatures: none;
+  }
+
+  /* The fading edge says that there is more to the right. */
+  @media (width < 40rem) {
+    .nav-scroll {
+      scrollbar-width: none;
+      mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+    }
+  }
+
+  .table-scroll {
+    @apply overflow-x-auto;
+  }
+
+  .rows {
+    @apply w-full border-collapse text-left;
+  }
+
+  .rows th {
+    @apply border-b border-line px-3 py-2 text-sm font-medium xl:px-4 whitespace-nowrap text-muted;
+  }
+
+  .rows td {
+    @apply border-b border-line px-3 py-2.5 align-top xl:px-4;
+  }
+
+  .rows tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .rows tbody tr:hover {
+    @apply bg-sunken/50;
+  }
+
+  /* On a narrow screen each row becomes a small block: the first cell on its own line, the others in pairs. */
+  @media (width < 64rem) {
+    .rows thead {
+      @apply sr-only;
+    }
+
+    .rows,
+    .rows tbody {
+      @apply block;
+    }
+
+    .rows tr {
+      @apply grid grid-cols-[minmax(0,1fr)_fit-content(55%)] items-start gap-x-4 gap-y-1.5 border-b border-line px-4 py-3 last:border-b-0;
+    }
+
+    .rows td {
+      @apply border-0 p-0 text-left!;
+    }
+
+    .rows td:first-child {
+      @apply col-span-2;
+    }
+
+    .rows .state {
+      @apply text-left whitespace-normal;
+    }
+
+    .rows td:nth-child(odd):not(:first-child) {
+      @apply justify-self-end text-right!;
+    }
+  }
+
+  .disclosure > summary {
+    @apply cursor-pointer list-none;
+  }
+
+  .disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Turbo adds its own style outside of any layer. */
+  .turbo-progress-bar {
+    @apply bg-gateway!;
+  }
+}

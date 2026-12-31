@@ -1,0 +1,129 @@
+@font-face {
+  font-family: "Archivo";
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  src: url("/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  src: url("/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Two actors, two colours. The gateway is always petrol and always on the left, the shop is always ochre
+   and always on the right. Pass and fail have their own colours and always come with a word or a shape. */
+@theme {
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-paper: light-dark(#f3f6f5, #0f1716);
+  --color-surface: light-dark(#ffffff, #16211f);
+  --color-sunken: light-dark(#e8edeb, #0a1110);
+  --color-line: light-dark(#d2dad7, #293835);
+  --color-line-strong: light-dark(#75837f, #71837e);
+  --color-ink: light-dark(#13201e, #e4ecea);
+  --color-muted: light-dark(#4d5d59, #a0b2ad);
+
+  --color-gateway: light-dark(#0a6470, #63c5d0);
+  --color-gateway-tint: light-dark(#dcedef, #14323a);
+  --color-shop: light-dark(#855200, #e2ae57);
+  --color-shop-tint: light-dark(#f8ebd2, #362a13);
+
+  --color-pass: light-dark(#17683a, #70cc92);
+  --color-pass-tint: light-dark(#dcf0e3, #14321f);
+  --color-fail: light-dark(#ad1c2b, #ff9490);
+  --color-fail-tint: light-dark(#fbe3e4, #401a1c);
+
+  --radius-control: 4px;
+  --radius-panel: 6px;
+}
+
+@utility type-wide {
+  font-stretch: 112%;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-paper font-sans text-[0.9375rem] leading-normal wrap-break-word text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply text-2xl font-semibold tracking-tight wrap-anywhere sm:text-3xl type-wide;
+  }
+
+  h2 {
+    @apply text-lg font-semibold;
+    font-stretch: 106%;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gateway;
+  }
+
+  ::selection {
+    @apply bg-gateway-tint;
+  }
+
+  /* High contrast modes drop backgrounds and draw transparent borders, so what is chosen would look like the rest. */
+  @media (forced-colors: active) {
+    [aria-current],
+    [aria-pressed="true"] {
+      forced-color-adjust: none;
+      background: Highlight !important;
+      color: HighlightText !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

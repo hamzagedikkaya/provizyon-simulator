@@ -1,0 +1,17 @@
+base_locale: en
+locales: [ en ]
+data:
+  read:
+    - config/locales/%{locale}/*.yml
+search:
+  paths:
+    - app/
+    - lib/
+  exclude:
+    - app/assets/
+    - app/javascript/
+  strict: false
+# Keys that are built from data, such as the state of a payment.
+ignore_unused:
+  - "{activerecord,activemodel}.*"
+  - "gateways.*"

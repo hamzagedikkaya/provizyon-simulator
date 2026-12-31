@@ -1,0 +1,8 @@
+<%# locals: (title:, text:) -%>
+<div class="px-4 py-10 text-center sm:px-8">
+  <p class="font-semibold"><%= title %></p>
+  <p class="mx-auto mt-1 max-w-prose text-muted"><%= text %></p>
+  <% if (actions = yield).present? %>
+    <div class="mt-5 flex flex-wrap justify-center gap-3"><%= actions %></div>
+  <% end %>
+</div>

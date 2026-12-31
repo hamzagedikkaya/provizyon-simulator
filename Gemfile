@@ -17,6 +17,7 @@ gem "bootsnap", require: false
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "rspec-rails"
+  gem "i18n-tasks", require: false
   gem "bundler-audit", require: false
   gem "brakeman", require: false
   gem "eager_eye", require: false

@@ -1,0 +1,13 @@
+# Copied from the PayTR documentation: /hata-kodlari, /iframe-api/iframe-api-2-adim, /direkt-api/test-kart-bilgileri.
+# The English reasons are translations for the panel. A shop always gets the Turkish text.
+shared:
+  # PayTR publishes no 3D Secure test code. The simulator accepts this one.
+  otp: "283126"
+  failure_reasons:
+    0: { tr: "Kartın limiti / bakiyesi yetersiz", en: "The card limit or the balance is too low." }
+    2: { tr: "Kimlik Doğrulama başarısız. Lütfen tekrar deneyin ve şifreyi doğru girin.", en: "The authentication failed. Try again and enter the right code." }
+    6: { tr: "Müşteri ödeme yapmaktan vazgeçti ve ödeme sayfasından ayrıldı.", en: "The customer changed their mind and left the payment page." }
+  test_cards:
+    - { number: "4355084355084358", association: VISA, type: CREDIT_CARD }
+    - { number: "5406675406675403", association: MASTER_CARD, type: CREDIT_CARD }
+    - { number: "9792030394440796", association: TROY, type: CREDIT_CARD }

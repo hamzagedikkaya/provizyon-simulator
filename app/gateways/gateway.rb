@@ -9,4 +9,12 @@ class Gateway
 
   def key = raise(NotImplementedError)
   def generate_credentials = raise(NotImplementedError)
+  def failure_message(code, locale) = raise(NotImplementedError)
+  def authentication_failure_code = raise(NotImplementedError)
+  def decline_codes = raise(NotImplementedError)
+
+  def otp = catalog.fetch(:otp)
+  def test_cards = @test_cards ||= catalog.fetch(:test_cards).map { |card| TestCard.new(**card) }
+  def find_test_card(number) = test_cards.find { |card| card.number == number.to_s.gsub(/\s/, "") }
+  def catalog = @catalog ||= Rails.application.config_for("gateways/#{key}")
 end

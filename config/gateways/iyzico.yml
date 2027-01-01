@@ -1,0 +1,276 @@
+# Copied from the iyzico documentation: /en/add-ons/error-codes, /ek-bilgiler/hata-kodlari, /ek-bilgiler/test-kartlari and the
+# examples of the single calls. 50001 has no Turkish text there.
+shared:
+  otp: '283126'
+  bank_errors:
+    DO_NOT_HONOUR:
+      code: 10005
+      en: Transaction not approved
+      tr: İşlem onaylanmadı
+    INVALID_TRANSACTION:
+      code: 10012
+      en: Invalid transaction
+      tr: Geçersiz işlem
+    FRAUD_SUSPECT:
+      code: 10034
+      en: Payment failed to pass security check
+      tr: Ödeme güvenlik denetimini geçemedi
+    PICKUP_CARD:
+      code: 10041
+      en: Lost card, seize the card
+      tr: Kayıp kart, karta el koyunuz
+    LOST_CARD:
+      code: 10041
+      en: Lost card, seize the card
+      tr: Kayıp kart, karta el koyunuz
+    STOLEN_CARD:
+      code: 10043
+      en: Stolen card, seize the card
+      tr: Çalıntı kart, karta el koyunuz
+    NOT_SUFFICIENT_FUNDS:
+      code: 10051
+      en: Insufficient card limit, insufficient balance
+      tr: Kart limiti yetersiz, yetersiz bakiye
+    EXPIRED_CARD:
+      code: 10054
+      en: Expiry date incorrect
+      tr: Son kullanma tarihi hatalı
+    NOT_PERMITTED_TO_CARDHOLDER:
+      code: 10057
+      en: Cardholder cannot perform this transaction
+      tr: Kart sahibi bu işlemi yapamaz
+    NOT_PERMITTED_TO_TERMINAL:
+      code: 10058
+      en: Terminal not authorized for this transaction
+      tr: Terminalin bu işlemi yapmaya yetkisi yok
+    INVALID_CVC2:
+      code: 10084
+      en: Incorrect CVC2 information
+      tr: Cvc2 bilgisi hatalı
+    UNKNOWN:
+      code: 10202
+      en: A general error occurred during the payment process
+      tr: Ödeme işlemi esnasında genel bir hata oluştu
+    INVALID_CARD_NUMBER:
+      code: 10215
+      en: Invalid card number
+      tr: Geçersiz kart numarası
+    DEBIT_CARDS_REQUIRES_3DS:
+      code: 10217
+      en: Debit cards can only be used in 3D Secure transactions
+      tr: Banka kartları sadece 3D Secure işleminde kullanılabilir
+    DEBIT_CARDS_INSTALLMENT_NOT_ALLOWED:
+      code: 10218
+      en: Installments are not allowed with debit cards
+      tr: Banka kartları ile taksit yapılamaz
+  test_cards:
+  - number: '5890040000000016'
+    bank: Akbank
+    association: MASTER_CARD
+    type: DEBIT_CARD
+  - number: '5526080000000006'
+    bank: Akbank
+    association: MASTER_CARD
+    type: CREDIT_CARD
+  - number: '9792072000017956'
+    bank: Akbank
+    association: TROY
+    type: CREDIT_CARD
+  - number: '4766620000000001'
+    bank: Denizbank
+    association: VISA
+    type: DEBIT_CARD
+  - number: '4603450000000000'
+    bank: Denizbank
+    association: VISA
+    type: CREDIT_CARD
+  - number: '9792023757123604'
+    bank: QNB
+    association: TROY
+    type: DEBIT_CARD
+  - number: '4987490000000002'
+    bank: QNB
+    association: VISA
+    type: DEBIT_CARD
+  - number: '5311570000000005'
+    bank: QNB
+    association: MASTER_CARD
+    type: CREDIT_CARD
+  - number: '9792020000000001'
+    bank: QNB
+    association: TROY
+    type: DEBIT_CARD
+  - number: '9792030000000000'
+    bank: QNB
+    association: TROY
+    type: CREDIT_CARD
+  - number: '5170410000000004'
+    bank: Garanti Bankası
+    association: MASTER_CARD
+    type: DEBIT_CARD
+  - number: '5400360000000003'
+    bank: Garanti Bankası
+    association: MASTER_CARD
+    type: CREDIT_CARD
+  - number: '374427000000003'
+    bank: Garanti Bankası
+    association: AMERICAN_EXPRESS
+    type: CREDIT_CARD
+  - number: '4475050000000003'
+    bank: Halkbank
+    association: VISA
+    type: DEBIT_CARD
+  - number: '5528790000000008'
+    bank: Halkbank
+    association: MASTER_CARD
+    type: CREDIT_CARD
+  - number: '4059030000000009'
+    bank: HSBC Bank
+    association: VISA
+    type: DEBIT_CARD
+  - number: '5504720000000003'
+    bank: HSBC Bank
+    association: MASTER_CARD
+    type: CREDIT_CARD
+  - number: '5892830000000000'
+    bank: Türkiye İş Bankası
+    association: MASTER_CARD
+    type: DEBIT_CARD
+  - number: '4543590000000006'
+    bank: Türkiye İş Bankası
+    association: VISA
+    type: CREDIT_CARD
+  - number: '4910050000000006'
+    bank: Vakıfbank
+    association: VISA
+    type: DEBIT_CARD
+  - number: '4157920000000002'
+    bank: Vakıfbank
+    association: VISA
+    type: CREDIT_CARD
+  - number: '6500528865390837'
+    bank: Vakıfbank
+    association: TROY
+    type: DEBIT_CARD
+  - number: '6501700194147183'
+    bank: Vakıfbank
+    association: TROY
+    type: CREDIT_CARD
+  - number: '5168880000000002'
+    bank: Yapı ve Kredi Bankası
+    association: MASTER_CARD
+    type: DEBIT_CARD
+  - number: '5451030000000000'
+    bank: Yapı ve Kredi Bankası
+    association: MASTER_CARD
+    type: CREDIT_CARD
+  - number: '5400010000000004'
+    bank: Non-Turkish (Credit)
+    association: MASTER_CARD
+    type: CREDIT_CARD
+    foreign: true
+  - number: '4054180000000007'
+    bank: Non-Turkish (Debit)
+    association: VISA
+    type: DEBIT_CARD
+    foreign: true
+  - number: '5127540000000002'
+    bank: Axess
+    association: MASTER_CARD
+    type: CREDIT_CARD
+  - number: '5482370000000003'
+    bank: Maximum
+    association: MASTER_CARD
+    type: CREDIT_CARD
+  - number: '5549607159333771'
+    bank: Bonus
+    association: MASTER_CARD
+    type: CREDIT_CARD
+  - number: '4938400000000001'
+    bank: World (Vakıfbank)
+    association: VISA
+    type: CREDIT_CARD
+  - number: '4322840000000002'
+    bank: World (Albaraka)
+    association: VISA
+    type: CREDIT_CARD
+  - number: '5406670000000009'
+    bank: Success but cannot be cancelled, refund or post auth
+    association: MASTER_CARD
+    type: CREDIT_CARD
+    refundable: false
+  - number: '4111111111111129'
+    bank: Not sufficient funds
+    association: VISA
+    type: CREDIT_CARD
+    failure: NOT_SUFFICIENT_FUNDS
+  - number: '4129111111111111'
+    bank: Do not honour
+    association: VISA
+    type: CREDIT_CARD
+    failure: DO_NOT_HONOUR
+  - number: '4128111111111112'
+    bank: Invalid transaction
+    association: VISA
+    type: CREDIT_CARD
+    failure: INVALID_TRANSACTION
+  - number: '4127111111111113'
+    bank: Lost card
+    association: VISA
+    type: CREDIT_CARD
+    failure: LOST_CARD
+  - number: '4126111111111114'
+    bank: Stolen card
+    association: VISA
+    type: CREDIT_CARD
+    failure: STOLEN_CARD
+  - number: '4125111111111115'
+    bank: Expired card
+    association: VISA
+    type: CREDIT_CARD
+    failure: EXPIRED_CARD
+  - number: '4124111111111116'
+    bank: Invalid cvc2
+    association: VISA
+    type: CREDIT_CARD
+    failure: INVALID_CVC2
+  - number: '4123111111111117'
+    bank: Not permitted to card holder
+    association: VISA
+    type: CREDIT_CARD
+    failure: NOT_PERMITTED_TO_CARDHOLDER
+  - number: '4122111111111118'
+    bank: Not permitted to terminal
+    association: VISA
+    type: CREDIT_CARD
+    failure: NOT_PERMITTED_TO_TERMINAL
+  - number: '4121111111111119'
+    bank: Fraud suspect
+    association: VISA
+    type: CREDIT_CARD
+    failure: FRAUD_SUSPECT
+  - number: '4120111111111110'
+    bank: Pickup card
+    association: VISA
+    type: CREDIT_CARD
+    failure: PICKUP_CARD
+  - number: '4130111111111118'
+    bank: General error
+    association: VISA
+    type: CREDIT_CARD
+    failure: UNKNOWN
+  - number: '4131111111111117'
+    bank: Success but mdStatus is 0
+    association: VISA
+    type: CREDIT_CARD
+    md_status: 0
+  - number: '4141111111111115'
+    bank: Success but mdStatus is 4
+    association: VISA
+    type: CREDIT_CARD
+    md_status: 4
+  - number: '4151111111111112'
+    bank: 3dsecure initialize failed
+    association: VISA
+    type: CREDIT_CARD
+    three_ds_available: false

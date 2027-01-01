@@ -1,8 +1,10 @@
 base_locale: en
-locales: [ en ]
+locales: [ en, tr ]
 data:
   read:
     - config/locales/%{locale}/*.yml
+  external:
+    - "<%= %x[bundle info rails-i18n --path].chomp %>/rails/locale/%{locale}.yml"
 search:
   paths:
     - app/

@@ -2,6 +2,7 @@ class PreferencesController < ApplicationController
   THEMES = %w[ system light dark ].freeze
 
   def update
+    remember(:locale, I18n.available_locales.map(&:to_s))
     remember(:theme, THEMES)
     redirect_back_or_to root_path
   end

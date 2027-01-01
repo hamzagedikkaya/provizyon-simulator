@@ -12,6 +12,15 @@
     </div>
 
     <div class="ml-auto flex items-center gap-1">
+      <%= form_with url: preferences_path, method: :patch, class: "flex", data: { turbo: false } do |form| %>
+        <% I18n.available_locales.each do |locale| %>
+          <%= form.button name: "locale", value: locale, lang: locale, aria: { pressed: locale == I18n.locale },
+                class: "min-h-9 cursor-pointer rounded-control px-2 text-sm font-medium #{locale == I18n.locale ? "text-ink underline decoration-2 underline-offset-4" : "text-muted hover:text-ink"}" do %>
+            <span class="sm:hidden"><%= locale.upcase %></span> <span class="max-sm:sr-only"><%= t("locale_name", locale:) %></span>
+          <% end %>
+        <% end %>
+      <% end %>
+
       <%= form_with url: preferences_path, method: :patch, data: { controller: "theme", action: "turbo:morph@window->theme#follow" } do |form| %>
         <%= form.label :theme, t("layout.theme"), class: "sr-only" %>
         <%= form.select :theme, options_for_select(PreferencesController::THEMES.map { |name| [ t("layout.themes.#{name}"), name ] }, theme), {},

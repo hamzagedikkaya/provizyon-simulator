@@ -12,6 +12,7 @@ gem "turbo-rails"
 gem "stimulus-rails"
 gem "tailwindcss-rails"
 gem "solid_queue"
+gem "rails-i18n"
 gem "bootsnap", require: false
 
 group :development, :test do

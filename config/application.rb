@@ -20,5 +20,8 @@ module ProvizyonSimulator
     # By default the jobs of a killed process would wait for five minutes.
     config.solid_queue.process_heartbeat_interval = 10.seconds
     config.solid_queue.process_alive_threshold = 1.minute
+
+    config.i18n.available_locales = %i[ en tr ]
+    config.i18n.default_locale = :en
   end
 end

@@ -1,5 +1,5 @@
 class ApplicationController < ActionController::Base
-  include SimulatorAddress
+  include Localized, SimulatorAddress
 
   helper_method :simulator_url
 

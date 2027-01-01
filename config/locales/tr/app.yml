@@ -1,0 +1,56 @@
+tr:
+  brand: Provizyon Simulator
+  locale_name: Türkçe
+  gateways:
+    iyzico: iyzico
+    paytr: PayTR
+  layout:
+    skip_to_content: İçeriğe geç
+    main_navigation: Ana menü
+    disclaimer: Kendi bilgisayarınızda test yapmak içindir. iyzico veya PayTR ile bağlantısı yoktur, onlar tarafından onaylanmamıştır. Gerçek para hareketi olmaz, gerçek kart kabul edilmez.
+    theme: Tema
+    apply: Uygula
+    themes:
+      system: Sistem
+      light: Açık
+      dark: Koyu
+  nav:
+    merchants: Mağazalar
+  shared:
+    breadcrumb: Geri
+    copy: Kopyala
+    copied: Kopyalandı
+    not_copied: Elle kopyalayın
+    cancel: Vazgeç
+    not_saved: Henüz kaydedilemedi
+  merchants:
+    index:
+      title: Mağazalar
+      intro: Her mağazanın tek bir ödeme kuruluşu için kendi test bilgileri vardır.
+      new: Mağaza ekle
+      empty_title: Bağlı mağaza yok
+      empty_text: Test bilgilerini almak için mağazanızı ekleyin.
+    new:
+      title: Mağaza ekle
+    edit:
+      title: "%{name} mağazasını düzenle"
+    form:
+      create: Mağazayı ekle
+      update: Değişiklikleri kaydet
+      gateway_hints:
+        iyzico: Ödeme formu ve API ile ödeme
+        paytr: iFrame API
+    create:
+      created: Mağaza hazır. Aşağıdaki bilgileri projenizde kullanın.
+    update:
+      updated: Kaydedildi.
+    show:
+      edit: Düzenle
+      credentials_title: Test bilgileri
+      credentials_text: Yalnızca burada geçerlidir. Gerçek anahtarlarınızı test ortamına koymayın.
+      base_url: Temel adres
+      connect_title: Projenizi bağlayın
+      connect_text:
+        iyzico: Projenizdeki iyzico istemcisinin temel adresini değiştirin ve yukarıdaki bilgileri kullanın. Yollar aynı kalır.
+        paytr: Projenizin PayTR’ye giden isteklerindeki adresi değiştirin ve yukarıdaki bilgileri kullanın. Yollar ve hash formülleri aynı kalır.
+      hooks_title: Mağazanızdaki adresler

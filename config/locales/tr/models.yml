@@ -1,0 +1,13 @@
+tr:
+  activerecord:
+    attributes:
+      merchant:
+        name: Ad
+        gateway: Ödeme kuruluşu
+        notification_url: Bildirim adresi
+    hints:
+      merchant:
+        notification_url: Simülatör bildirimleri buraya gönderir.
+    errors:
+      messages:
+        invalid_url: geçerli bir http:// veya https:// adresi olmalı

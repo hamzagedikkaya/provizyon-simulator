@@ -1,5 +1,6 @@
 en:
   brand: Provizyon Simulator
+  locale_name: English
   gateways:
     iyzico: iyzico
     paytr: PayTR

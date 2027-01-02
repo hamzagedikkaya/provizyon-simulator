@@ -14,6 +14,49 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: api_calls; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.api_calls (
+    id bigint NOT NULL,
+    merchant_id bigint,
+    payment_id bigint,
+    gateway character varying NOT NULL,
+    operation character varying,
+    http_method character varying NOT NULL,
+    path character varying NOT NULL,
+    request_body text,
+    response_status integer,
+    response_body text,
+    outcome character varying NOT NULL,
+    fault character varying,
+    duration_ms integer NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    CONSTRAINT api_calls_fault_known CHECK (((fault)::text = ANY (ARRAY[('timeout'::character varying)::text, ('server_error'::character varying)::text]))),
+    CONSTRAINT api_calls_outcome_known CHECK (((outcome)::text = ANY (ARRAY[('accepted'::character varying)::text, ('unpaid'::character varying)::text, ('rejected'::character varying)::text, ('unauthenticated'::character varying)::text, ('unsupported'::character varying)::text, ('crashed'::character varying)::text])))
+);
+
+
+--
+-- Name: api_calls_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.api_calls_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: api_calls_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.api_calls_id_seq OWNED BY public.api_calls.id;
+
+
+--
 -- Name: ar_internal_metadata; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -67,12 +110,200 @@ ALTER SEQUENCE public.merchants_id_seq OWNED BY public.merchants.id;
 
 
 --
+-- Name: payment_events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.payment_events (
+    id bigint NOT NULL,
+    payment_id bigint NOT NULL,
+    kind character varying NOT NULL,
+    subject_type character varying,
+    subject_id bigint,
+    details jsonb DEFAULT '{}'::jsonb NOT NULL,
+    occurred_at timestamp(6) without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    CONSTRAINT payment_events_kind_known CHECK (((kind)::text = ANY (ARRAY[('opened'::character varying)::text, ('state_changed'::character varying)::text, ('card_submitted'::character varying)::text, ('api_called'::character varying)::text, ('delivery_finished'::character varying)::text, ('customer_returned'::character varying)::text, ('refunded'::character varying)::text, ('amount_refused'::character varying)::text])))
+);
+
+
+--
+-- Name: payment_events_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.payment_events_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: payment_events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.payment_events_id_seq OWNED BY public.payment_events.id;
+
+
+--
+-- Name: payment_items; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.payment_items (
+    id bigint NOT NULL,
+    payment_id bigint NOT NULL,
+    "position" integer NOT NULL,
+    item_reference character varying NOT NULL,
+    price_minor bigint NOT NULL,
+    paid_minor bigint NOT NULL,
+    refunded_minor bigint DEFAULT 0 NOT NULL,
+    CONSTRAINT payment_items_amounts_valid CHECK (((price_minor > 0) AND (paid_minor >= 0))),
+    CONSTRAINT payment_items_refund_within_paid CHECK (((refunded_minor >= 0) AND (refunded_minor <= paid_minor)))
+);
+
+
+--
+-- Name: payment_items_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.payment_items_id_seq
+    START WITH 5000001
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: payment_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.payment_items_id_seq OWNED BY public.payment_items.id;
+
+
+--
+-- Name: payments; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.payments (
+    id bigint NOT NULL,
+    merchant_id bigint NOT NULL,
+    correlation_id uuid DEFAULT gen_random_uuid() NOT NULL,
+    flow character varying NOT NULL,
+    state character varying DEFAULT 'pending'::character varying NOT NULL,
+    token character varying NOT NULL,
+    reference character varying,
+    basket_reference character varying,
+    currency character varying(3) NOT NULL,
+    requested_minor bigint NOT NULL,
+    price_minor bigint NOT NULL,
+    paid_minor bigint NOT NULL,
+    refunded_minor bigint DEFAULT 0 NOT NULL,
+    installments integer DEFAULT 1 NOT NULL,
+    success_url character varying,
+    failure_url character varying,
+    locale character varying DEFAULT 'tr'::character varying NOT NULL,
+    card_bin character varying,
+    card_last_four character varying,
+    decline_code character varying,
+    failure_code character varying,
+    md_status integer,
+    auth_code character varying,
+    clock_speed integer DEFAULT 1 NOT NULL,
+    clock_real_anchor timestamp(6) without time zone NOT NULL,
+    clock_simulated_anchor timestamp(6) without time zone NOT NULL,
+    captured_at timestamp(6) without time zone,
+    expires_at timestamp(6) without time zone,
+    shop_ready_at timestamp(6) without time zone NOT NULL,
+    customer_came_at timestamp(6) without time zone,
+    customer_returns_at timestamp(6) without time zone,
+    customer_returned_at timestamp(6) without time zone,
+    customer_sent_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    CONSTRAINT payments_amounts_positive CHECK (((price_minor > 0) AND (paid_minor > 0) AND (requested_minor > 0))),
+    CONSTRAINT payments_captured_at_matches_state CHECK ((((state)::text = ANY (ARRAY[('captured'::character varying)::text, ('partially_refunded'::character varying)::text, ('refunded'::character varying)::text, ('cancelled'::character varying)::text])) = (captured_at IS NOT NULL))),
+    CONSTRAINT payments_card_bin_only CHECK (((card_bin)::text ~ '^[0-9]{6}$'::text)),
+    CONSTRAINT payments_card_last_four_only CHECK (((card_last_four)::text ~ '^[0-9]{4}$'::text)),
+    CONSTRAINT payments_clock_moves_forward CHECK ((clock_speed > 0)),
+    CONSTRAINT payments_refund_matches_state CHECK (
+CASE state
+    WHEN 'partially_refunded'::text THEN ((refunded_minor > 0) AND (refunded_minor < paid_minor))
+    WHEN 'refunded'::text THEN (refunded_minor = paid_minor)
+    WHEN 'cancelled'::text THEN (refunded_minor = paid_minor)
+    ELSE (refunded_minor = 0)
+END),
+    CONSTRAINT payments_refund_within_paid CHECK (((refunded_minor >= 0) AND (refunded_minor <= paid_minor))),
+    CONSTRAINT payments_state_known CHECK (((state)::text = ANY (ARRAY[('pending'::character varying)::text, ('authenticating'::character varying)::text, ('authenticated'::character varying)::text, ('captured'::character varying)::text, ('failed'::character varying)::text, ('partially_refunded'::character varying)::text, ('refunded'::character varying)::text, ('cancelled'::character varying)::text])))
+);
+
+
+--
+-- Name: COLUMN payments.customer_sent_at; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON COLUMN public.payments.customer_sent_at IS 'Real time. The two columns before follow the simulated clock.';
+
+
+--
+-- Name: payments_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.payments_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: payments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.payments_id_seq OWNED BY public.payments.id;
+
+
+--
 -- Name: schema_migrations; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.schema_migrations (
     version character varying NOT NULL
 );
+
+
+--
+-- Name: settings; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.settings (
+    id bigint NOT NULL,
+    clock_speed integer DEFAULT 1 NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    CONSTRAINT settings_clock_moves_forward CHECK ((clock_speed > 0)),
+    CONSTRAINT settings_single_row CHECK ((id = 1))
+);
+
+
+--
+-- Name: settings_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.settings_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: settings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.settings_id_seq OWNED BY public.settings.id;
 
 
 --
@@ -519,10 +750,45 @@ ALTER SEQUENCE public.solid_queue_semaphores_id_seq OWNED BY public.solid_queue_
 
 
 --
+-- Name: api_calls id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.api_calls ALTER COLUMN id SET DEFAULT nextval('public.api_calls_id_seq'::regclass);
+
+
+--
 -- Name: merchants id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.merchants ALTER COLUMN id SET DEFAULT nextval('public.merchants_id_seq'::regclass);
+
+
+--
+-- Name: payment_events id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payment_events ALTER COLUMN id SET DEFAULT nextval('public.payment_events_id_seq'::regclass);
+
+
+--
+-- Name: payment_items id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payment_items ALTER COLUMN id SET DEFAULT nextval('public.payment_items_id_seq'::regclass);
+
+
+--
+-- Name: payments id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments ALTER COLUMN id SET DEFAULT nextval('public.payments_id_seq'::regclass);
+
+
+--
+-- Name: settings id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.settings ALTER COLUMN id SET DEFAULT nextval('public.settings_id_seq'::regclass);
 
 
 --
@@ -617,6 +883,14 @@ ALTER TABLE ONLY public.solid_queue_semaphores ALTER COLUMN id SET DEFAULT nextv
 
 
 --
+-- Name: api_calls api_calls_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.api_calls
+    ADD CONSTRAINT api_calls_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: ar_internal_metadata ar_internal_metadata_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -633,11 +907,43 @@ ALTER TABLE ONLY public.merchants
 
 
 --
+-- Name: payment_events payment_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payment_events
+    ADD CONSTRAINT payment_events_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: payment_items payment_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payment_items
+    ADD CONSTRAINT payment_items_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: payments payments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments
+    ADD CONSTRAINT payments_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: schema_migrations schema_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.schema_migrations
     ADD CONSTRAINT schema_migrations_pkey PRIMARY KEY (version);
+
+
+--
+-- Name: settings settings_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.settings
+    ADD CONSTRAINT settings_pkey PRIMARY KEY (id);
 
 
 --
@@ -745,6 +1051,20 @@ ALTER TABLE ONLY public.solid_queue_semaphores
 
 
 --
+-- Name: index_api_calls_on_merchant_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_api_calls_on_merchant_id ON public.api_calls USING btree (merchant_id);
+
+
+--
+-- Name: index_api_calls_on_payment_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_api_calls_on_payment_id ON public.api_calls USING btree (payment_id);
+
+
+--
 -- Name: index_merchants_on_gateway_and_demo_handler; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -756,6 +1076,41 @@ CREATE UNIQUE INDEX index_merchants_on_gateway_and_demo_handler ON public.mercha
 --
 
 CREATE UNIQUE INDEX index_merchants_on_gateway_and_identifier ON public.merchants USING btree (gateway, identifier);
+
+
+--
+-- Name: index_payment_events_on_payment_id_and_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_payment_events_on_payment_id_and_id ON public.payment_events USING btree (payment_id, id);
+
+
+--
+-- Name: index_payment_items_on_payment_id_and_position; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_payment_items_on_payment_id_and_position ON public.payment_items USING btree (payment_id, "position");
+
+
+--
+-- Name: index_payments_on_merchant_id_and_reference; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_payments_on_merchant_id_and_reference ON public.payments USING btree (merchant_id, reference);
+
+
+--
+-- Name: index_payments_on_token; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_payments_on_token ON public.payments USING btree (token);
+
+
+--
+-- Name: index_payments_on_unique_merchant_oid; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_payments_on_unique_merchant_oid ON public.payments USING btree (merchant_id, reference) WHERE ((flow)::text = 'iframe'::text);
 
 
 --
@@ -983,11 +1338,27 @@ CREATE INDEX index_solid_queue_semaphores_on_key_and_value ON public.solid_queue
 
 
 --
+-- Name: api_calls fk_rails_06f0b607a1; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.api_calls
+    ADD CONSTRAINT fk_rails_06f0b607a1 FOREIGN KEY (payment_id) REFERENCES public.payments(id);
+
+
+--
 -- Name: solid_queue_recurring_executions fk_rails_318a5533ed; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.solid_queue_recurring_executions
     ADD CONSTRAINT fk_rails_318a5533ed FOREIGN KEY (job_id) REFERENCES public.solid_queue_jobs(id) ON DELETE CASCADE;
+
+
+--
+-- Name: payment_events fk_rails_32b8075cb8; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payment_events
+    ADD CONSTRAINT fk_rails_32b8075cb8 FOREIGN KEY (payment_id) REFERENCES public.payments(id);
 
 
 --
@@ -1023,6 +1394,14 @@ ALTER TABLE ONLY public.solid_queue_ready_executions
 
 
 --
+-- Name: payment_items fk_rails_82c20c8ef4; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payment_items
+    ADD CONSTRAINT fk_rails_82c20c8ef4 FOREIGN KEY (payment_id) REFERENCES public.payments(id);
+
+
+--
 -- Name: solid_queue_claimed_executions fk_rails_9cfe4d4944; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1047,12 +1426,30 @@ ALTER TABLE ONLY public.solid_queue_scheduled_executions
 
 
 --
+-- Name: payments fk_rails_d6211be8c8; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.payments
+    ADD CONSTRAINT fk_rails_d6211be8c8 FOREIGN KEY (merchant_id) REFERENCES public.merchants(id);
+
+
+--
+-- Name: api_calls fk_rails_f6eee82da1; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.api_calls
+    ADD CONSTRAINT fk_rails_f6eee82da1 FOREIGN KEY (merchant_id) REFERENCES public.merchants(id);
+
+
+--
 -- PostgreSQL database dump complete
 --
 
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261227000004'),
+('20261227000003'),
 ('20261227000002'),
 ('20261227000001');
 

@@ -16,4 +16,5 @@ RSpec.configure do |config|
 
   config.include ActiveSupport::Testing::TimeHelpers
   config.include Records
+  config.include Races, type: :concurrency
 end

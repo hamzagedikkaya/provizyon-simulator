@@ -3,6 +3,7 @@ class Paytr::Gateway < Gateway
   AUTHENTICATION_FAILED = "2"
 
   def key = "paytr"
+  def flows = %w[ iframe ]
 
   def generate_credentials
     merchant_id = SecureRandom.random_number(100_000..999_999).to_s

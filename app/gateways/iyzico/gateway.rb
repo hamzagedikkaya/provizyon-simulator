@@ -1,5 +1,9 @@
 class Iyzico::Gateway < Gateway
+  EVENTS = { "checkout_form" => "CHECKOUT_FORM_AUTH", "non_3ds" => "API_AUTH", "three_ds" => "THREE_DS_AUTH" }.freeze
+
   def key = "iyzico"
+  def flows = EVENTS.keys
+  def hosted_flows = %w[ checkout_form ]
 
   def generate_credentials
     api_key = "sandbox-#{SecureRandom.alphanumeric(32)}"

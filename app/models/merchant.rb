@@ -1,4 +1,6 @@
 class Merchant < ApplicationRecord
+  has_many :payments, dependent: :restrict_with_error
+
   validates :name, presence: true, length: { maximum: 80 }
   validates :gateway, inclusion: { in: ->(_) { Gateway.keys } }
   validates :notification_url, presence: true
